@@ -1,0 +1,25 @@
+[project]
+name = "subjective_telegram_signal_history_datasource"
+version = "0.1.0"
+description = "Finite Telegram signal history for Subjective trading research."
+requires-python = ">=3.12"
+dependencies = [
+  "subjective-abstract-data-source-package @ git+https://github.com/Subjective-Technologies/subjective-abstract-data-source-package.git",
+  "brainboost-data-source-logger-package @ git+https://github.com/Subjective-Technologies/brainboost_data_source_logger_package.git",
+  "brainboost-configuration-package @ git+https://github.com/Subjective-Technologies/brainboost_configuration_package.git",
+  "brainboost-trading-for-subjective @ git+https://github.com/Subjective-Technologies/brainboost_trading_for_subjective.git",
+  "telethon>=1.36",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["SubjectiveTelegramSignalHistoryDataSource.py"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"icon.svg" = "icon.svg"
